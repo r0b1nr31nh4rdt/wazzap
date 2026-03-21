@@ -12,9 +12,10 @@ def receive_messages(client_socket):
     print("Client: Connection closed by server")
 
 try:
+
     # Coennect to the server
     client_socket = socket.socket()
-    server_address = ('rkfmu-178-142-30-250.a.free.pinggy.link', 40767)
+    server_address = ('35.158.101.62', 9999)
     client_socket.connect(server_address)
     print("Client: Connected!")
 
