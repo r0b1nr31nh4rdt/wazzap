@@ -18,8 +18,10 @@ python relay_server.py
 The server binds to `0.0.0.0:9999` and is ready to accept connections.
 
 ### Run the client
-[!WARNING]
-On Pinggy Free, the public port changes with every new tunnel session. Clients need to update the port manually to reconnect. A paid Pinggy plan or a static tunnel solution like a VPS would solve this.
+> ⚠️ On Pinggy Free, the public port changes with every new tunnel session. Clients need to update the port manually to reconnect. A paid Pinggy plan or a static tunnel solution like a VPS would solve this.
+
+
+My workaround was to move the server out of my local machine to and aws ec2 and now the fixed address in the client is always the right one.
 
 ```bash
 python relay_client.py
