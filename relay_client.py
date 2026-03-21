@@ -14,7 +14,8 @@ def receive_messages(client_socket):
 try:
     # Coennect to the server
     client_socket = socket.socket()
-    server_address = ('127.0.0.1', 9999)
+    # server_address = ('192.168.2.192', 9999)
+    server_address = ('rkfmu-178-142-30-250.a.free.pinggy.link', 40767)
     client_socket.connect(server_address)
     print("Client: Connected!")
 
@@ -35,5 +36,7 @@ try:
 
 except socket.error as err:
     print(f"Client: Socket error: {err}")
+except KeyboardInterrupt:
+    print("\nClient: Disconnecting...")
 finally:
     client_socket.close()
