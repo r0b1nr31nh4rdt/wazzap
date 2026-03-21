@@ -15,9 +15,13 @@ A minimal TCP-based multi-user chat application written in Python. A relay serve
 python relay_server.py
 ```
 
+scp -i ~/.ssh/wazzap.pem relay_server.py ec2-user@35.158.101.62:/home/ec2-user/
+
 The server binds to `0.0.0.0:9999` and is ready to accept connections.
 
 ### Run the client
+[!WARNING]
+On Pinggy Free, the public port changes with every new tunnel session. Clients need to update the port manually to reconnect. A paid Pinggy plan or a static tunnel solution like a VPS would solve this.
 
 ```bash
 python relay_client.py
@@ -33,7 +37,9 @@ After connecting, you will be prompted for a username. Then just type to chat. O
 
 ## Remote access
 
-The client currently connects via a [Pinggy](https://pinggy.io) tunnel, which lets you expose the local server over the internet without port forwarding. Update `server_address` in `relay_client.py` to point to your server's address.
+~~The client currently connects via a [Pinggy](https://pinggy.io) tunnel, which lets you expose the local server over the internet without port forwarding. Update `server_address` in `relay_client.py` to point to your server's address.~~
+
+Because Pinggy is limited by time I moved the relay_server.py to an aws ec2 instance and now the ip and port are fixed.
 
 ## Requirements
 
