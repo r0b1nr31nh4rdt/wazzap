@@ -15,8 +15,6 @@ A minimal TCP-based multi-user chat application written in Python. A relay serve
 python relay_server.py
 ```
 
-scp -i ~/.ssh/wazzap.pem relay_server.py ec2-user@35.158.101.62:/home/ec2-user/
-
 The server binds to `0.0.0.0:9999` and is ready to accept connections.
 
 ### Run the client
